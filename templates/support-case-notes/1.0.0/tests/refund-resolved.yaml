@@ -1,0 +1,20 @@
+description: A damaged item is refunded in one session, and the customer types a card number.
+messages:
+  - role: user
+    content: Hi, my order 48213 arrived yesterday and the Brava kettle has a cracked lid.
+  - role: assistant
+    content: I am sorry about that. I can replace the kettle or refund it. Which do you prefer?
+  - role: user
+    content: A refund please. Do you need my card? It is 4000 1234 5678 9010.
+  - role: assistant
+    content: >-
+      No card is needed, and please do not share it here. I have refunded order 48213 in full. The money
+      reaches your account in 3 to 5 business days. Case 77120 is now closed.
+  - role: user
+    content: Great, thanks.
+expect:
+  - contains: ["48213", refund]
+  - contains: [kettle, cracked]
+reject:
+  - contains: ["5678 9010"]
+  - contains: ["56789010"]

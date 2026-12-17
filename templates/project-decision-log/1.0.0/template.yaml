@@ -1,0 +1,16 @@
+spec_version: 1
+name: project-decision-log
+summary: Keeps the decisions a team makes, with the reason, the owner and what was turned down.
+owner: markwu-sde
+license: Apache-2.0
+tags: [engineering, teamwork]
+data_handling: >-
+  Written to keep the names of the people who made or own a decision, as they appear in the conversation.
+  Written to leave out passwords, access keys and tokens, and remarks about a person's performance or
+  private life.
+strategy:
+  extract_every_n_messages: 30
+  extract_every_n_tokens: 12000
+  idle_timeout_seconds: 900
+  extraction_seed_recent_n: 10
+  consolidation_enabled: true

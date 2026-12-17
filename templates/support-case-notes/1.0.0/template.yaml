@@ -1,0 +1,15 @@
+spec_version: 1
+name: support-case-notes
+summary: Keeps the problem, the outcome and the open actions of each customer support case.
+owner: markwu-sde
+license: Apache-2.0
+tags: [customer-support]
+data_handling: >-
+  Written to keep case ids, order numbers, product names and what was promised to the customer.
+  Written to leave out payment card numbers, bank details, passwords, one-time codes, street addresses
+  and dates of birth.
+strategy:
+  extract_every_n_messages: 20
+  idle_timeout_seconds: 300
+  extraction_seed_top_k: 5
+  consolidation_enabled: true
