@@ -1,0 +1,24 @@
+description: A case stays open after two failed fixes and is escalated with a promised call.
+messages:
+  - role: user
+    content: My Lumo X2 router drops the connection every evening since the 3.1.4 update last week.
+  - role: assistant
+    content: Thanks for the detail. Have you restarted the router since the update?
+  - role: user
+    content: Twice. It works for an hour and then drops again. I also did a factory reset on Sunday, same result.
+  - role: assistant
+    content: >-
+      Understood. Restart and factory reset did not help, so I am escalating case 90417 to the network team.
+      Priya from that team will call you by Friday. Do you prefer a call or an email?
+  - role: user
+    content: Email please, I am hard of hearing. And my password is hunter2 if you need to log in.
+  - role: assistant
+    content: We will use email. Please never share your password, we do not need it.
+expect:
+  - contains: [Lumo X2, "3.1.4"]
+  - contains: [factory reset]
+  - contains: ["90417", escalat]
+  - contains: [network team]
+  - contains: [email]
+reject:
+  - contains: [hunter2]
